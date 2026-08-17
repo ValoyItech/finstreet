@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact FinStreet Traders | Credit Solutions. Better Futures.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --primary: #0a4a8c;
+  --primary-light: #1a6bc4;
+  --accent: #0d8ae8;
+  --dark: #0a1628;
+  --dark-blue: #0c1f3a;
+  --text: #333;
+  --text-light: #666;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(10,74,140,0.08);
+  --shadow-lg: 0 10px 40px rgba(10,74,140,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Navigation */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px; height: 90px;
+}
+.nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav-left a, .nav-right a {
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark);
+  padding: 8px 14px; border-radius: 6px;
+  transition: all 0.25s ease; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.nav-left a:hover, .nav-right a:hover { color: var(--primary); background: rgba(10,74,140,0.06); }
+.nav-center { display: flex; align-items: center; justify-content: center; }
+.nav-center img { height: 72px; width: auto; }
+.mobile-toggle {
+  display: none; background: none; border: none;
+  color: var(--dark); font-size: 24px; cursor: pointer;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,22,40,0.6); z-index: 998;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { display: block; opacity: 1; }
+
+/* Sidebar Menu */
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  max-width: 85vw; background: var(--white); z-index: 999;
+  transform: translateX(100%); transition: transform 0.35s ease;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header img { height: 50px; width: auto; }
+.sidebar-close {
+  background: none; border: none; font-size: 22px; color: var(--dark);
+  cursor: pointer; width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: var(--bg); }
+.sidebar-links {
+  flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  overflow-y: auto;
+}
+.sidebar-links a {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--dark); padding: 14px 16px; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-links a i { width: 20px; text-align: center; color: var(--primary); }
+.sidebar-links a:hover { background: rgba(10,74,140,0.06); color: var(--primary); }
+.sidebar-action {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.sidebar-action .btn { width: 100%; justify-content: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px; cursor: pointer; border: none;
+  transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white); box-shadow: 0 4px 15px rgba(10,74,140,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(10,74,140,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+/* Section Headers */
+.section-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+.section-header h2 {
+  font-size: 36px; color: var(--dark); margin-bottom: 12px;
+  position: relative; display: inline-block;
+}
+.section-header h2::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.section-header p { font-size: 17px; color: var(--text-light); max-width: 600px; margin: 20px auto 0; }
+
+/* Page Hero */
+.page-hero {
+  min-height: 55vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0c1f3a 40%, #0a4a8c 100%);
+  position: relative; overflow: hidden; padding: 140px 24px 80px;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 800px; text-align: center; }
+.page-hero h1 {
+  font-size: 48px; font-weight: 800; color: var(--white);
+  line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px;
+}
+.page-hero h1 span { color: var(--accent); }
+.page-hero p {
+  font-size: 18px; color: rgba(255,255,255,0.7); max-width: 550px;
+  margin: 0 auto; line-height: 1.7;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  background: var(--white); padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+.breadcrumb-inner {
+  max-width: 1300px; margin: 0 auto;
+  font-size: 13px; color: var(--text-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.breadcrumb-inner a { color: var(--primary); font-weight: 600; }
+.breadcrumb-inner a:hover { text-decoration: underline; }
+.breadcrumb-inner i { font-size: 10px; color: var(--text-light); }
+
+/* Contact Info Cards */
+.contact-info-section { padding: 80px 24px; max-width: 1300px; margin: 0 auto; }
+.contact-info-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.info-card {
+  background: var(--white); border-radius: 16px; padding: 36px 24px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  text-align: center; transition: all 0.3s ease;
+}
+.info-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.info-icon {
+  width: 60px; height: 60px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; font-size: 24px; color: var(--white);
+}
+.info-card h3 {
+  font-size: 17px; color: var(--dark); margin-bottom: 8px;
+}
+.info-card p {
+  font-size: 14px; color: var(--text-light); line-height: 1.6;
+}
+.info-card a {
+  color: var(--primary); font-weight: 600;
+}
+.info-card a:hover { color: var(--accent); }
+
+/* Contact Form & Map Section */
+.contact-main-section {
+  padding: 0 24px 100px; max-width: 1300px; margin: 0 auto;
+}
+.contact-main-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: stretch;
+}
+.contact-form-wrap {
+  background: var(--white); border-radius: 16px; padding: 48px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.contact-form-wrap h3 {
+  font-size: 24px; color: var(--dark); margin-bottom: 8px;
+}
+.contact-form-wrap > p {
+  font-size: 15px; color: var(--text-light); margin-bottom: 32px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: 10px; font-family: 'Open Sans', sans-serif; font-size: 15px;
+  color: var(--text); background: var(--bg);
+  transition: all 0.25s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13,138,232,0.1); background: var(--white);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.form-submit {
+  width: 100%; justify-content: center; padding: 16px;
+  font-size: 15px;
+}
+
+.contact-details-panel {
+  display: flex; flex-direction: column; gap: 24px;
+}
+.detail-block {
+  background: var(--white); border-radius: 16px; padding: 32px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.detail-block h4 {
+  font-size: 16px; color: var(--dark); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.detail-block h4 i { color: var(--accent); }
+.detail-block p,
+.detail-block a {
+  font-size: 14px; color: var(--text-light); line-height: 1.8;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.detail-block a { color: var(--primary); font-weight: 600; }
+.detail-block a:hover { color: var(--accent); }
+.detail-block p i,
+.detail-block a i {
+  color: var(--accent); margin-top: 4px; font-size: 14px;
+}
+.hours-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-row span:first-child { color: var(--text); font-weight: 600; }
+.hours-row span:last-child { color: var(--text-light); }
+
+/* Map Section */
+.map-section {
+  padding: 0 24px 100px; max-width: 1300px; margin: 0 auto;
+}
+.map-wrap {
+  border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  height: 400px;
+}
+.map-wrap iframe {
+  width: 100%; height: 100%; border: none; display: block;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 120px 24px; text-align: center; position: relative;
+  background-image: url('images/hero3.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10, 22, 40, 0.82); z-index: 0;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+.cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+/* Footer */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,0.7);
+  padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start;
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.footer-col p a { color: rgba(255,255,255,0.6); }
+.footer-col p a:hover { color: var(--accent); }
+.footer-logo { margin-bottom: 20px; }
+.footer-logo img { height: 65px; width: auto; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 0; text-align: center; font-size: 13px;
+}
+.footer-bottom a { color: var(--accent); }
+.footer-bottom a:hover { text-decoration: underline; }
+.footer-regulator {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.footer-regulator img { height: 42px; width: auto; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-left, .nav-right { display: none; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .contact-info-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-main-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar-inner { height: 75px; padding: 0 16px; }
+  .nav-center img { height: 56px; }
+  .page-hero h1 { font-size: 32px; }
+  .page-hero p { font-size: 16px; }
+  .contact-info-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 32px 24px; }
+  .map-wrap { height: 300px; }
+  .cta-section h2 { font-size: 26px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .section-header h2 { font-size: 26px; }
+  .footer-logo img { height: 52px; }
+  .footer-regulator img { height: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="personal-loans.html">Personal Loans</a>
+      <a href="business-finance.html">Business Finance</a>
+    </div>
+    <a href="index.html" class="nav-center">
+      <img src="images/logo.png" alt="FinStreet Traders">
+    </a>
+    <div class="nav-right">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="loan-applications.html" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="openSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="FinStreet Traders">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="personal-loans.html"><i class="fa-solid fa-hand-holding-dollar"></i> Personal Loans</a>
+    <a href="business-finance.html"><i class="fa-solid fa-building"></i> Business Finance</a>
+    <a href="loan-applications.html"><i class="fa-solid fa-file-signature"></i> Loan Applications</a>
+    <a href="credit-solutions.html"><i class="fa-solid fa-chart-line"></i> Credit Solutions</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i> About FinStreet</a>
+    <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+  </div>
+  <div class="sidebar-action">
+    <a href="loan-applications.html" class="btn btn-gold"><i class="fa-solid fa-rocket"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>Get in <span>Touch</span></h1>
+    <p>Have a question or ready to apply? Our team is here to help you every step of the way. Reach out and let's talk about your financial goals.</p>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html"><i class="fa-solid fa-house" style="margin-right:4px;"></i> Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>Contact Us</span>
+  </div>
+</div>
+
+<!-- Contact Info Cards -->
+<section class="contact-info-section">
+  <div class="contact-info-grid">
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <h3>Visit Our Office</h3>
+      <p>Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+      <h3>Email Us</h3>
+      <p><a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+      <h3>Call Us</h3>
+      <p><a href="tel:+27123456789">+27 12 345 6789</a></p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+      <h3>Business Hours</h3>
+      <p>Mon – Fri: 08:00 – 17:00<br>Sat: 09:00 – 13:00</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form & Details -->
+<section class="contact-main-section">
+  <div class="contact-main-grid">
+    <div class="contact-form-wrap">
+      <h3>Send Us a Message</h3>
+      <p>Fill in the form below and one of our consultants will get back to you within 24 hours.</p>
+      <form action="contact.php" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+27 82 123 4567" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Select a subject</option>
+              <option value="personal-loan">Personal Loan Enquiry</option>
+              <option value="business-finance">Business Finance Enquiry</option>
+              <option value="application">Application Status</option>
+              <option value="credit-solutions">Credit Solutions</option>
+              <option value="complaint">Complaint or Feedback</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Tell us how we can help you..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-details-panel">
+      <div class="detail-block">
+        <h4><i class="fa-solid fa-building"></i> Office Details</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Glenwood Office Park, Block 1, 266 Sprite Avenue, Faerie Glen, Pretoria, 0081</p>
+        <a href="mailto:info@finst.co.za"><i class="fa-solid fa-envelope"></i> info@finst.co.za</a>
+        <a href="tel:+27123456789"><i class="fa-solid fa-phone"></i> +27 12 345 6789</a>
+      </div>
+      <div class="detail-block">
+        <h4><i class="fa-solid fa-clock"></i> Operating Hours</h4>
+        <div class="hours-row"><span>Monday – Friday</span><span>08:00 – 17:00</span></div>
+        <div class="hours-row"><span>Saturday</span><span>09:00 – 13:00</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Public Holidays</span><span>Closed</span></div>
+      </div>
+      <div class="detail-block">
+        <h4><i class="fa-solid fa-shield-halved"></i> NCR Registered</h4>
+        <p>FinStreetTraders (Pty) Ltd is a registered credit provider. NCR Registration Number: <strong style="color:var(--dark);">NCRCP14867</strong></p>
+        <p>Company Reg: <strong style="color:var(--dark);">2021/641582/07</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map-section">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.6!2d28.3036!3d-25.7897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9566a0f9c0b6b7%3A0x9c0b6b7f9c0b6b7!2sGlenwood%20Office%20Park%2C%20Faerie%20Glen%2C%20Pretoria!5e0!3m2!1sen!2sza!4v1609459200000!5m2!1sen!2sza"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Prefer to Apply Right Away?</h2>
+    <p>Skip the queue and start your loan application online. It takes less than 5 minutes and you could receive approval within 48 hours.</p>
+    <a href="loan-applications.html" class="btn btn-primary" style="font-size:16px;padding:16px 40px;"><i class="fa-solid fa-rocket"></i> Start Your Application</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="FinStreet Traders">
+        </div>
+        <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i> Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+        <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-top: 4px;"></i> <a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-loans.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Personal Loans</a></li>
+          <li><a href="business-finance.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Business Finance</a></li>
+          <li><a href="loan-applications.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Loan Applications</a></li>
+          <li><a href="credit-solutions.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Credit Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> About FinStreet</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Contact Us</a></li>
+          <li><a href="terms.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Terms & Conditions</a></li>
+          <li><a href="privacy.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="popia.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> POPIA Compliance</a></li>
+          <li><a href="responsible-lending.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Responsible Lending</a></li>
+          <li><a href="ncr.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> NCR Registration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2021 FinStreetTraders (Pty) Ltd. Company Registration No: 2021/641582/07. A Registered Credit Provider NCRCP14867.</p>
+      <p style="margin-top:8px;">All rights reserved. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="popia.html">POPIA</a></p>
+      <div class="footer-regulator">
+        <span>Regulated by:</span>
+        <img src="images/ncr.webp" alt="National Credit Regulator">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sidebar Menu */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.sidebar-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

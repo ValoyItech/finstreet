@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POPIA Compliance | FinStreet Traders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --primary: #0a4a8c;
+  --primary-light: #1a6bc4;
+  --accent: #0d8ae8;
+  --dark: #0a1628;
+  --dark-blue: #0c1f3a;
+  --text: #333;
+  --text-light: #666;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(10,74,140,0.08);
+  --shadow-lg: 0 10px 40px rgba(10,74,140,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Navigation */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px; height: 90px;
+}
+.nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav-left a, .nav-right a {
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark);
+  padding: 8px 14px; border-radius: 6px;
+  transition: all 0.25s ease; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.nav-left a:hover, .nav-right a:hover { color: var(--primary); background: rgba(10,74,140,0.06); }
+.nav-center { display: flex; align-items: center; justify-content: center; }
+.nav-center img { height: 72px; width: auto; }
+.mobile-toggle {
+  display: none; background: none; border: none;
+  color: var(--dark); font-size: 24px; cursor: pointer;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,22,40,0.6); z-index: 998;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { display: block; opacity: 1; }
+
+/* Sidebar Menu */
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  max-width: 85vw; background: var(--white); z-index: 999;
+  transform: translateX(100%); transition: transform 0.35s ease;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header img { height: 50px; width: auto; }
+.sidebar-close {
+  background: none; border: none; font-size: 22px; color: var(--dark);
+  cursor: pointer; width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: var(--bg); }
+.sidebar-links {
+  flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  overflow-y: auto;
+}
+.sidebar-links a {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--dark); padding: 14px 16px; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-links a i { width: 20px; text-align: center; color: var(--primary); }
+.sidebar-links a:hover { background: rgba(10,74,140,0.06); color: var(--primary); }
+.sidebar-action {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.sidebar-action .btn { width: 100%; justify-content: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px; cursor: pointer; border: none;
+  transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white); box-shadow: 0 4px 15px rgba(10,74,140,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(10,74,140,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+/* Section Headers */
+.section-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+.section-header h2 {
+  font-size: 36px; color: var(--dark); margin-bottom: 12px;
+  position: relative; display: inline-block;
+}
+.section-header h2::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.section-header p { font-size: 17px; color: var(--text-light); max-width: 600px; margin: 20px auto 0; }
+
+/* Page Hero */
+.page-hero {
+  min-height: 55vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0c1f3a 40%, #0a4a8c 100%);
+  position: relative; overflow: hidden; padding: 140px 24px 80px;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 800px; text-align: center; }
+.page-hero h1 {
+  font-size: 48px; font-weight: 800; color: var(--white);
+  line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px;
+}
+.page-hero h1 span { color: var(--accent); }
+.page-hero p {
+  font-size: 18px; color: rgba(255,255,255,0.7); max-width: 550px;
+  margin: 0 auto; line-height: 1.7;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  background: var(--white); padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+.breadcrumb-inner {
+  max-width: 1300px; margin: 0 auto;
+  font-size: 13px; color: var(--text-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.breadcrumb-inner a { color: var(--primary); font-weight: 600; }
+.breadcrumb-inner a:hover { text-decoration: underline; }
+.breadcrumb-inner i { font-size: 10px; color: var(--text-light); }
+
+/* Legal Content */
+.legal-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+.legal-card {
+  background: var(--white); border-radius: 16px; padding: 48px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.legal-card:last-child { margin-bottom: 0; }
+.legal-card h2 {
+  font-size: 22px; color: var(--dark); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.legal-card h2 i { color: var(--accent); font-size: 20px; }
+.legal-card h3 {
+  font-size: 17px; color: var(--dark); margin: 28px 0 12px;
+}
+.legal-card p, .legal-card li {
+  font-size: 15px; color: var(--text-light); line-height: 1.8; margin-bottom: 12px;
+}
+.legal-card ul { list-style: none; margin-bottom: 16px; }
+.legal-card ul li {
+  padding-left: 24px; position: relative; margin-bottom: 8px;
+}
+.legal-card ul li::before {
+  content: ''; position: absolute; left: 8px; top: 10px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.legal-card ol { margin-bottom: 16px; padding-left: 20px; }
+.legal-card ol li {
+  margin-bottom: 10px; padding-left: 8px;
+}
+.legal-card a { color: var(--primary); text-decoration: underline; }
+.legal-card a:hover { color: var(--accent); }
+.legal-card .highlight-box {
+  background: rgba(10,74,140,0.04); border-left: 4px solid var(--accent);
+  padding: 20px 24px; border-radius: 0 10px 10px 0; margin: 20px 0;
+}
+.legal-card .highlight-box p { margin: 0; font-size: 14px; }
+
+/* CTA Section */
+.cta-section {
+  padding: 120px 24px; text-align: center; position: relative;
+  background-image: url('images/hero3.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10, 22, 40, 0.82); z-index: 0;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+.cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+/* Footer */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,0.7);
+  padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start;
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.footer-col p a { color: rgba(255,255,255,0.6); }
+.footer-col p a:hover { color: var(--accent); }
+.footer-logo { margin-bottom: 20px; }
+.footer-logo img { height: 65px; width: auto; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 0; text-align: center; font-size: 13px;
+}
+.footer-bottom a { color: var(--accent); }
+.footer-bottom a:hover { text-decoration: underline; }
+.footer-regulator {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.footer-regulator img { height: 42px; width: auto; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-left, .nav-right { display: none; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar-inner { height: 75px; padding: 0 16px; }
+  .nav-center img { height: 56px; }
+  .page-hero h1 { font-size: 32px; }
+  .page-hero p { font-size: 16px; }
+  .legal-card { padding: 32px 24px; }
+  .cta-section h2 { font-size: 26px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .section-header h2 { font-size: 26px; }
+  .footer-logo img { height: 52px; }
+  .footer-regulator img { height: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="personal-loans.html">Personal Loans</a>
+      <a href="business-finance.html">Business Finance</a>
+    </div>
+    <a href="index.html" class="nav-center">
+      <img src="images/logo.png" alt="FinStreet Traders">
+    </a>
+    <div class="nav-right">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="loan-applications.html" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="openSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="FinStreet Traders">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="personal-loans.html"><i class="fa-solid fa-hand-holding-dollar"></i> Personal Loans</a>
+    <a href="business-finance.html"><i class="fa-solid fa-building"></i> Business Finance</a>
+    <a href="loan-applications.html"><i class="fa-solid fa-file-signature"></i> Loan Applications</a>
+    <a href="credit-solutions.html"><i class="fa-solid fa-chart-line"></i> Credit Solutions</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i> About FinStreet</a>
+    <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+  </div>
+  <div class="sidebar-action">
+    <a href="loan-applications.html" class="btn btn-gold"><i class="fa-solid fa-rocket"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>POPIA <span>Compliance</span></h1>
+    <p>FinStreet Traders is fully committed to protecting your personal information in accordance with the Protection of Personal Information Act 4 of 2013.</p>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html"><i class="fa-solid fa-house" style="margin-right:4px;"></i> Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>POPIA Compliance</span>
+  </div>
+</div>
+
+<!-- Legal Content -->
+<section class="legal-section">
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-shield-halved"></i> Our POPIA Commitment</h2>
+    <p><strong>FinStreetTraders (Pty) Ltd</strong> ("FinStreet", "we", "us", or "our") is a responsible party as defined in the <strong>Protection of Personal Information Act 4 of 2013 (POPIA)</strong>. We recognise the importance of protecting the personal information of our clients, applicants, employees, and all other data subjects whose information we process.</p>
+    <p>This POPIA Compliance page outlines the measures we have implemented to ensure that your personal information is processed lawfully, fairly, and transparently. We are committed to the eight conditions for lawful processing of personal information as set out in Chapter 3 of POPIA.</p>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-circle-info" style="color:var(--accent);margin-right:8px;"></i> <strong>Accountability:</strong> We have appointed an Information Officer who oversees POPIA compliance across our organisation. The Information Officer is registered with the Information Regulator and is responsible for ensuring that we meet our obligations under the Act.</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-list-check"></i> The Eight POPIA Conditions</h2>
+    <p>POPIA requires that personal information be processed in accordance with eight fundamental conditions. FinStreet adheres to each of these conditions in all our processing activities:</p>
+    <h3>1. Accountability</h3>
+    <p>We accept full responsibility for the personal information under our control. Our Information Officer ensures that appropriate measures are in place to give effect to the POPIA conditions and that compliance is monitored continuously.</p>
+    <h3>2. Processing Limitation</h3>
+    <p>We only process personal information that is adequate, relevant, and not excessive for the purpose it was collected. We obtain consent where required, and inform data subjects of the purpose of collection at the time the information is gathered.</p>
+    <h3>3. Purpose Specification</h3>
+    <p>Personal information is collected for a specific, explicitly defined, and lawful purpose related to our functions and activities. We do not process personal information for a secondary purpose unless that purpose is compatible with the original purpose or permitted by law.</p>
+    <h3>4. Further Processing Limitation</h3>
+    <p>Any further processing of personal information is compatible with the purpose for which it was originally collected. Where further processing is required for a new purpose, we reassess lawfulness and obtain additional consent where necessary.</p>
+    <h3>5. Information Quality</h3>
+    <p>We take reasonably practicable steps to ensure that all personal information is complete, accurate, not misleading, and updated where necessary. Data subjects are encouraged to inform us of any changes to their personal information.</p>
+    <h3>6. Openness</h3>
+    <p>We maintain documentation of all processing operations and notify the Information Regulator where required. Our Privacy Policy and this POPIA Compliance page are publicly available to ensure transparency regarding our information practices.</p>
+    <h3>7. Security Safeguards</h3>
+    <p>We implement appropriate technical and organisational measures to secure personal information against loss, unlawful access, interference, modification, unauthorised destruction, and disclosure. This includes encryption, access controls, and regular security assessments.</p>
+    <h3>8. Data Subject Participation</h3>
+    <p>We respect and facilitate the rights of data subjects to access, correct, delete, and object to the processing of their personal information. Requests are handled promptly and in accordance with POPIA timeframes.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-user-shield"></i> Information Officer & Deputy</h2>
+    <p>In terms of Section 55 of POPIA, FinStreet has appointed the following individuals to oversee information protection compliance:</p>
+    <ul>
+      <li><strong>Information Officer:</strong> The head of our organisation, responsible for ensuring POPIA compliance, cooperating with the Information Regulator, and responding to data subject requests.</li>
+      <li><strong>Deputy Information Officer:</strong> Appointed to assist the Information Officer and act in their absence. The Deputy is responsible for day-to-day privacy operations and staff training.</li>
+    </ul>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-envelope" style="color:var(--accent);margin-right:8px;"></i> <strong>Contact the Information Officer:</strong> <a href="mailto:info@finst.co.za">info@finst.co.za</a> | Glenwood Office Park, Block 1, 266 Sprite Avenue, Faerie Glen, Pretoria, 0081</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-lock"></i> Security Measures</h2>
+    <p>We have implemented a comprehensive information security programme aligned with POPIA requirements and industry best practices. Our security measures include, but are not limited to:</p>
+    <ul>
+      <li><strong>Physical Security:</strong> Controlled access to our premises, secure storage of physical records, and disposal procedures that prevent unauthorised recovery.</li>
+      <li><strong>Network Security:</strong> Firewalls, intrusion detection and prevention systems, anti-malware solutions, and regular vulnerability assessments.</li>
+      <li><strong>Access Control:</strong> Role-based access to personal information, unique user credentials, multi-factor authentication, and regular review of user privileges.</li>
+      <li><strong>Encryption:</strong> SSL/TLS encryption for data in transit and AES-256 encryption for sensitive data at rest.</li>
+      <li><strong>Incident Response:</strong> A documented data breach response plan that ensures timely notification to the Information Regulator and affected data subjects where required by Section 22 of POPIA.</li>
+      <li><strong>Staff Training:</strong> Regular POPIA awareness and data protection training for all employees, contractors, and operators who handle personal information.</li>
+    </ul>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-handshake"></i> Operator Agreements</h2>
+    <p>Where we engage third-party service providers (operators) to process personal information on our behalf, we enter into written agreements that comply with Section 20 of POPIA. These agreements require operators to:</p>
+    <ol>
+      <li>Process personal information only with our knowledge and authorisation</li>
+      <li>Treat personal information as confidential and not disclose it to unauthorised parties</li>
+      <li>Implement appropriate security safeguards consistent with our own standards</li>
+      <li>Notify us immediately of any suspected or actual data breaches</li>
+      <li>Return or destroy personal information upon termination of the agreement, unless retention is required by law</li>
+      <li>Submit to audits and inspections to verify compliance with POPIA</li>
+    </ol>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-rotate-left"></i> Data Subject Rights</h2>
+    <p>Under POPIA, you have the following rights regarding your personal information:</p>
+    <ul>
+      <li><strong>Right to be Informed:</strong> You have the right to be notified that your personal information is being collected, including the purpose and intended recipients.</li>
+      <li><strong>Right of Access:</strong> You may request access to your personal information and a description of the information we hold about you.</li>
+      <li><strong>Right to Correction:</strong> You may request the correction, deletion, or destruction of personal information that is inaccurate, irrelevant, excessive, out of date, incomplete, misleading, or unlawfully obtained.</li>
+      <li><strong>Right to Object:</strong> You may object, on reasonable grounds, to the processing of your personal information. You may also object to processing for direct marketing purposes at any time.</li>
+      <li><strong>Right to Lodge a Complaint:</strong> You have the right to submit a complaint to the Information Regulator regarding alleged interference with the protection of your personal information.</li>
+    </ul>
+    <p>To exercise any of these rights, please contact our Information Officer using the details provided above or on our <a href="contact.html">Contact page</a>. We will respond within the timeframes prescribed by POPIA.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> Data Breach Notification</h2>
+    <p>In the unlikely event of a data breach that poses a risk to your rights and freedoms, we will:</p>
+    <ol>
+      <li>Notify the Information Regulator as soon as reasonably possible after discovery of the breach, and in any event within the timeframe prescribed by POPIA.</li>
+      <li>Notify affected data subjects where the breach is likely to result in serious harm, unless the identity of affected individuals cannot be established.</li>
+      <li>Take immediate steps to contain the breach, assess its impact, and implement remedial measures to prevent recurrence.</li>
+      <li>Maintain a record of all data breaches, regardless of whether notification is required.</li>
+    </ol>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-phone" style="color:var(--accent);margin-right:8px;"></i> <strong>Information Regulator:</strong> 010 023 5207 | <a href="https://www.inforegulator.org.za" target="_blank">www.inforegulator.org.za</a> | inforeg@justice.gov.za</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-pen-to-square"></i> Updates to This Page</h2>
+    <p>We review and update this POPIA Compliance page periodically to reflect changes in our practices, legal requirements, and operational needs. The latest version will always be available on this page. Material changes will be communicated to you where required by law or where we deem it appropriate.</p>
+    <p>By continuing to use our website and services, you acknowledge that you have read and understood our POPIA compliance commitments. For further details on how we handle your personal information, please refer to our <a href="privacy.html">Privacy Policy</a>.</p>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Questions About POPIA?</h2>
+    <p>Our Information Officer is available to address any concerns regarding the protection of your personal information and our compliance with POPIA.</p>
+    <a href="contact.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);"><i class="fa-solid fa-phone"></i> Contact Support</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="FinStreet Traders">
+        </div>
+        <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i> Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+        <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-top: 4px;"></i> <a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-loans.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Personal Loans</a></li>
+          <li><a href="business-finance.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Business Finance</a></li>
+          <li><a href="loan-applications.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Loan Applications</a></li>
+          <li><a href="credit-solutions.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Credit Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> About FinStreet</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Contact Us</a></li>
+          <li><a href="terms.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Terms & Conditions</a></li>
+          <li><a href="privacy.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="popia.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> POPIA Compliance</a></li>
+          <li><a href="responsible-lending.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Responsible Lending</a></li>
+          <li><a href="ncr.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> NCR Registration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2021 FinStreetTraders (Pty) Ltd. Company Registration No: 2021/641582/07. A Registered Credit Provider NCRCP14867.</p>
+      <p style="margin-top:8px;">All rights reserved. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="popia.html">POPIA</a></p>
+      <div class="footer-regulator">
+        <span>Regulated by:</span>
+        <img src="images/ncr.webp" alt="National Credit Regulator">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sidebar Menu */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.sidebar-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

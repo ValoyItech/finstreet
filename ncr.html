@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCR Registration | FinStreet Traders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --primary: #0a4a8c;
+  --primary-light: #1a6bc4;
+  --accent: #0d8ae8;
+  --dark: #0a1628;
+  --dark-blue: #0c1f3a;
+  --text: #333;
+  --text-light: #666;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(10,74,140,0.08);
+  --shadow-lg: 0 10px 40px rgba(10,74,140,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Navigation */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px; height: 90px;
+}
+.nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav-left a, .nav-right a {
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark);
+  padding: 8px 14px; border-radius: 6px;
+  transition: all 0.25s ease; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.nav-left a:hover, .nav-right a:hover { color: var(--primary); background: rgba(10,74,140,0.06); }
+.nav-center { display: flex; align-items: center; justify-content: center; }
+.nav-center img { height: 72px; width: auto; }
+.mobile-toggle {
+  display: none; background: none; border: none;
+  color: var(--dark); font-size: 24px; cursor: pointer;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,22,40,0.6); z-index: 998;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { display: block; opacity: 1; }
+
+/* Sidebar Menu */
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  max-width: 85vw; background: var(--white); z-index: 999;
+  transform: translateX(100%); transition: transform 0.35s ease;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header img { height: 50px; width: auto; }
+.sidebar-close {
+  background: none; border: none; font-size: 22px; color: var(--dark);
+  cursor: pointer; width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: var(--bg); }
+.sidebar-links {
+  flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  overflow-y: auto;
+}
+.sidebar-links a {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--dark); padding: 14px 16px; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-links a i { width: 20px; text-align: center; color: var(--primary); }
+.sidebar-links a:hover { background: rgba(10,74,140,0.06); color: var(--primary); }
+.sidebar-action {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.sidebar-action .btn { width: 100%; justify-content: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px; cursor: pointer; border: none;
+  transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white); box-shadow: 0 4px 15px rgba(10,74,140,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(10,74,140,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+/* Section Headers */
+.section-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+.section-header h2 {
+  font-size: 36px; color: var(--dark); margin-bottom: 12px;
+  position: relative; display: inline-block;
+}
+.section-header h2::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.section-header p { font-size: 17px; color: var(--text-light); max-width: 600px; margin: 20px auto 0; }
+
+/* Page Hero */
+.page-hero {
+  min-height: 55vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0c1f3a 40%, #0a4a8c 100%);
+  position: relative; overflow: hidden; padding: 140px 24px 80px;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 800px; text-align: center; }
+.page-hero h1 {
+  font-size: 48px; font-weight: 800; color: var(--white);
+  line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px;
+}
+.page-hero h1 span { color: var(--accent); }
+.page-hero p {
+  font-size: 18px; color: rgba(255,255,255,0.7); max-width: 550px;
+  margin: 0 auto; line-height: 1.7;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  background: var(--white); padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+.breadcrumb-inner {
+  max-width: 1300px; margin: 0 auto;
+  font-size: 13px; color: var(--text-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.breadcrumb-inner a { color: var(--primary); font-weight: 600; }
+.breadcrumb-inner a:hover { text-decoration: underline; }
+.breadcrumb-inner i { font-size: 10px; color: var(--text-light); }
+
+/* NCR Registration Card */
+.ncr-reg-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+.ncr-reg-card {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-blue) 100%);
+  border-radius: 16px; padding: 48px;
+  box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.08);
+  text-align: center; color: var(--white); margin-bottom: 30px;
+}
+.ncr-reg-card .reg-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.15); color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3); padding: 8px 20px; border-radius: 50px;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;
+}
+.ncr-reg-card h2 {
+  font-size: 32px; color: var(--white); margin-bottom: 12px;
+}
+.ncr-reg-card .reg-number {
+  font-size: 48px; font-weight: 800; color: var(--accent);
+  letter-spacing: 2px; margin-bottom: 8px;
+}
+.ncr-reg-card p {
+  font-size: 16px; color: rgba(255,255,255,0.7); max-width: 500px;
+  margin: 0 auto 24px; line-height: 1.7;
+}
+.ncr-reg-card .reg-details {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  max-width: 600px; margin: 32px auto 0;
+  text-align: left;
+}
+.ncr-reg-card .reg-detail {
+  background: rgba(255,255,255,0.05); border-radius: 10px;
+  padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08);
+}
+.ncr-reg-card .reg-detail h4 {
+  font-size: 11px; color: var(--gold); text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 4px;
+}
+.ncr-reg-card .reg-detail p {
+  font-size: 15px; color: var(--white); margin: 0;
+  font-weight: 600;
+}
+
+/* Legal Content */
+.legal-section { padding: 0 24px 80px; max-width: 900px; margin: 0 auto; }
+.legal-card {
+  background: var(--white); border-radius: 16px; padding: 48px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.legal-card:last-child { margin-bottom: 0; }
+.legal-card h2 {
+  font-size: 22px; color: var(--dark); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.legal-card h2 i { color: var(--accent); font-size: 20px; }
+.legal-card h3 {
+  font-size: 17px; color: var(--dark); margin: 28px 0 12px;
+}
+.legal-card p, .legal-card li {
+  font-size: 15px; color: var(--text-light); line-height: 1.8; margin-bottom: 12px;
+}
+.legal-card ul { list-style: none; margin-bottom: 16px; }
+.legal-card ul li {
+  padding-left: 24px; position: relative; margin-bottom: 8px;
+}
+.legal-card ul li::before {
+  content: ''; position: absolute; left: 8px; top: 10px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.legal-card ol { margin-bottom: 16px; padding-left: 20px; }
+.legal-card ol li {
+  margin-bottom: 10px; padding-left: 8px;
+}
+.legal-card a { color: var(--primary); text-decoration: underline; }
+.legal-card a:hover { color: var(--accent); }
+.legal-card .highlight-box {
+  background: rgba(10,74,140,0.04); border-left: 4px solid var(--accent);
+  padding: 20px 24px; border-radius: 0 10px 10px 0; margin: 20px 0;
+}
+.legal-card .highlight-box p { margin: 0; font-size: 14px; }
+
+/* CTA Section */
+.cta-section {
+  padding: 120px 24px; text-align: center; position: relative;
+  background-image: url('images/hero3.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10, 22, 40, 0.82); z-index: 0;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+.cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+/* Footer */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,0.7);
+  padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start;
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.footer-col p a { color: rgba(255,255,255,0.6); }
+.footer-col p a:hover { color: var(--accent); }
+.footer-logo { margin-bottom: 20px; }
+.footer-logo img { height: 65px; width: auto; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 0; text-align: center; font-size: 13px;
+}
+.footer-bottom a { color: var(--accent); }
+.footer-bottom a:hover { text-decoration: underline; }
+.footer-regulator {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.footer-regulator img { height: 42px; width: auto; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-left, .nav-right { display: none; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .ncr-reg-card .reg-details { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar-inner { height: 75px; padding: 0 16px; }
+  .nav-center img { height: 56px; }
+  .page-hero h1 { font-size: 32px; }
+  .page-hero p { font-size: 16px; }
+  .ncr-reg-card { padding: 36px 24px; }
+  .ncr-reg-card .reg-number { font-size: 36px; }
+  .legal-card { padding: 32px 24px; }
+  .cta-section h2 { font-size: 26px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .section-header h2 { font-size: 26px; }
+  .footer-logo img { height: 52px; }
+  .footer-regulator img { height: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="personal-loans.html">Personal Loans</a>
+      <a href="business-finance.html">Business Finance</a>
+    </div>
+    <a href="index.html" class="nav-center">
+      <img src="images/logo.png" alt="FinStreet Traders">
+    </a>
+    <div class="nav-right">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="loan-applications.html" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="openSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="FinStreet Traders">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="personal-loans.html"><i class="fa-solid fa-hand-holding-dollar"></i> Personal Loans</a>
+    <a href="business-finance.html"><i class="fa-solid fa-building"></i> Business Finance</a>
+    <a href="loan-applications.html"><i class="fa-solid fa-file-signature"></i> Loan Applications</a>
+    <a href="credit-solutions.html"><i class="fa-solid fa-chart-line"></i> Credit Solutions</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i> About FinStreet</a>
+    <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+  </div>
+  <div class="sidebar-action">
+    <a href="loan-applications.html" class="btn btn-gold"><i class="fa-solid fa-rocket"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>NCR <span>Registration</span></h1>
+    <p>FinStreet Traders is a fully registered credit provider, regulated by the National Credit Regulator of South Africa.</p>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html"><i class="fa-solid fa-house" style="margin-right:4px;"></i> Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>NCR Registration</span>
+  </div>
+</div>
+
+<!-- NCR Registration Card -->
+<section class="ncr-reg-section">
+  <div class="ncr-reg-card">
+    <div class="reg-badge"><i class="fa-solid fa-shield-halved"></i> Registered Credit Provider</div>
+    <h2>National Credit Regulator</h2>
+    <div class="reg-number">NCRCP14867</div>
+    <p>FinStreetTraders (Pty) Ltd is registered with the National Credit Regulator in terms of the National Credit Act 34 of 2005. This registration confirms our legal authority to provide credit facilities and our commitment to compliant, ethical lending practices.</p>
+    <div class="reg-details">
+      <div class="reg-detail">
+        <h4>Company Name</h4>
+        <p>FinStreetTraders (Pty) Ltd</p>
+      </div>
+      <div class="reg-detail">
+        <h4>Company Reg No</h4>
+        <p>2021/641582/07</p>
+      </div>
+      <div class="reg-detail">
+        <h4>NCR Registration</h4>
+        <p>NCRCP14867</p>
+      </div>
+      <div class="reg-detail">
+        <h4>Status</h4>
+        <p>Active &amp; Compliant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Legal Content -->
+<section class="legal-section">
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-building-columns"></i> About the National Credit Regulator</h2>
+    <p>The <strong>National Credit Regulator (NCR)</strong> was established in terms of the National Credit Act 34 of 2005. It is responsible for regulating the South African credit industry and ensuring that credit providers, credit bureaus, and debt counsellors comply with the Act.</p>
+    <p>The NCR's core functions include:</p>
+    <ul>
+      <li>Registering credit providers, credit bureaus, and debt counsellors.</li>
+      <li>Enforcing compliance with the National Credit Act.</li>
+      <li>Receiving and investigating complaints from consumers.</li>
+      <li>Promoting public awareness of consumer rights under the NCA.</li>
+      <li>Conducting research and policy development for the credit industry.</li>
+      <li>Referring matters to the National Consumer Tribunal and courts where necessary.</li>
+    </ul>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-circle-info" style="color:var(--accent);margin-right:8px;"></i> <strong>Did You Know?</strong> It is illegal for any person or entity to offer credit facilities in South Africa without being registered with the NCR. Always verify a credit provider's registration before applying.</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-magnifying-glass"></i> How to Verify Our Registration</h2>
+    <p>You can independently verify FinStreet Traders' NCR registration at any time using the following methods:</p>
+    <ol>
+      <li><strong>NCR Website:</strong> Visit <a href="https://www.ncr.org.za" target="_blank">www.ncr.org.za</a> and use their registered credit provider search facility. Search for registration number <strong>NCRCP14867</strong> or company name <strong>FinStreetTraders (Pty) Ltd</strong>.</li>
+      <li><strong>NCR Call Centre:</strong> Contact the NCR on <strong>0860 627 627</strong> and request verification of our registration status.</li>
+      <li><strong>Email the NCR:</strong> Send an inquiry to <a href="mailto:info@ncr.org.za">info@ncr.org.za</a> with our registration details.</li>
+      <li><strong>Request Our Certificate:</strong> You may request a copy of our NCR registration certificate from our compliance department at <a href="mailto:compliance@finst.co.za">compliance@finst.co.za</a>.</li>
+    </ol>
+    <p>We encourage all prospective clients to verify our registration. A legitimate credit provider will never object to this request.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-file-shield"></i> What NCR Registration Means for You</h2>
+    <p>When you deal with an NCR-registered credit provider like FinStreet Traders, you benefit from the full protection of the National Credit Act. This includes:</p>
+    <ul>
+      <li><strong>Affordability Assessments:</strong> We are legally required to assess whether you can afford the credit before granting it.</li>
+      <li><strong>Transparent Pricing:</strong> All interest rates, fees, and charges must comply with NCA limits and be disclosed upfront.</li>
+      <li><strong>Plain Language:</strong> All credit agreements and disclosures must be in plain and understandable language.</li>
+      <li><strong>Cooling-Off Rights:</strong> You have the right to cancel certain credit agreements within 5 business days.</li>
+      <li><strong>Debt Review Protection:</strong> If you are over-indebted, you have the right to apply for debt review.</li>
+      <li><strong>Complaint Mechanisms:</strong> You can escalate complaints to the NCR and the National Consumer Tribunal.</li>
+      <li><strong>No Reckless Lending:</strong> We are prohibited from granting credit that would make you over-indebted.</li>
+    </ul>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-scale-balanced"></i> NCR Contact Information</h2>
+    <p>If you have a complaint about FinStreet Traders or any other credit provider, you may contact the National Credit Regulator directly:</p>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-globe" style="color:var(--accent);margin-right:8px;"></i> <strong>Website:</strong> <a href="https://www.ncr.org.za" target="_blank" style="color:var(--primary);">www.ncr.org.za</a></p>
+    </div>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-phone" style="color:var(--accent);margin-right:8px;"></i> <strong>Call Centre:</strong> 0860 627 627</p>
+    </div>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-envelope" style="color:var(--accent);margin-right:8px;"></i> <strong>Email:</strong> <a href="mailto:info@ncr.org.za" style="color:var(--primary);">info@ncr.org.za</a></p>
+    </div>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-location-dot" style="color:var(--accent);margin-right:8px;"></i> <strong>Physical Address:</strong> 127 15th Road, Randjespark, Midrand, 1685</p>
+    </div>
+    <p style="margin-top:20px;">The NCR also maintains a register of licensed debt counsellors who can assist consumers experiencing financial distress.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> Warning: Unregistered Credit Providers</h2>
+    <p>Dealing with unregistered credit providers (commonly known as "loan sharks" or "mashonisa") puts you at serious risk. These operators:</p>
+    <ul>
+      <li>Charge illegal interest rates and fees far exceeding NCA limits.</li>
+      <li>Use intimidation, violence, or illegal asset seizure to collect debts.</li>
+      <li>Do not provide proper contracts or disclosure statements.</li>
+      <li>Keep your identity documents or bank cards as "security."</li>
+      <li>Are not subject to the NCA's consumer protections.</li>
+    </ul>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-shield-halved" style="color:var(--accent);margin-right:8px;"></i> <strong>Protect Yourself:</strong> Always ask for a credit provider's NCR registration number and verify it on the NCR website before signing any agreement or paying any fees. If a provider refuses to give you their registration number, walk away.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Apply With Confidence</h2>
+    <p>When you choose FinStreet Traders, you choose a fully regulated, NCR-registered credit provider that puts your financial wellbeing first.</p>
+    <a href="loan-applications.html" class="btn btn-primary" style="font-size:16px;padding:16px 40px;"><i class="fa-solid fa-file-signature"></i> Start Your Application</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="FinStreet Traders">
+        </div>
+        <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i> Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+        <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-top: 4px;"></i> <a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-loans.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Personal Loans</a></li>
+          <li><a href="business-finance.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Business Finance</a></li>
+          <li><a href="loan-applications.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Loan Applications</a></li>
+          <li><a href="credit-solutions.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Credit Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> About FinStreet</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Contact Us</a></li>
+          <li><a href="terms.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Terms &amp; Conditions</a></li>
+          <li><a href="privacy.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="popia.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> POPIA Compliance</a></li>
+          <li><a href="responsible-lending.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Responsible Lending</a></li>
+          <li><a href="ncr.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> NCR Registration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2021 FinStreetTraders (Pty) Ltd. Company Registration No: 2021/641582/07. A Registered Credit Provider NCRCP14867.</p>
+      <p style="margin-top:8px;">All rights reserved. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="popia.html">POPIA</a></p>
+      <div class="footer-regulator">
+        <span>Regulated by:</span>
+        <img src="images/ncr.webp" alt="National Credit Regulator">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sidebar Menu */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.sidebar-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

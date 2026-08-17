@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | FinStreet Traders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --primary: #0a4a8c;
+  --primary-light: #1a6bc4;
+  --accent: #0d8ae8;
+  --dark: #0a1628;
+  --dark-blue: #0c1f3a;
+  --text: #333;
+  --text-light: #666;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(10,74,140,0.08);
+  --shadow-lg: 0 10px 40px rgba(10,74,140,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Navigation */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px; height: 90px;
+}
+.nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav-left a, .nav-right a {
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark);
+  padding: 8px 14px; border-radius: 6px;
+  transition: all 0.25s ease; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.nav-left a:hover, .nav-right a:hover { color: var(--primary); background: rgba(10,74,140,0.06); }
+.nav-center { display: flex; align-items: center; justify-content: center; }
+.nav-center img { height: 72px; width: auto; }
+.mobile-toggle {
+  display: none; background: none; border: none;
+  color: var(--dark); font-size: 24px; cursor: pointer;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,22,40,0.6); z-index: 998;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { display: block; opacity: 1; }
+
+/* Sidebar Menu */
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  max-width: 85vw; background: var(--white); z-index: 999;
+  transform: translateX(100%); transition: transform 0.35s ease;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header img { height: 50px; width: auto; }
+.sidebar-close {
+  background: none; border: none; font-size: 22px; color: var(--dark);
+  cursor: pointer; width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: var(--bg); }
+.sidebar-links {
+  flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  overflow-y: auto;
+}
+.sidebar-links a {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--dark); padding: 14px 16px; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-links a i { width: 20px; text-align: center; color: var(--primary); }
+.sidebar-links a:hover { background: rgba(10,74,140,0.06); color: var(--primary); }
+.sidebar-action {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.sidebar-action .btn { width: 100%; justify-content: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px; cursor: pointer; border: none;
+  transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white); box-shadow: 0 4px 15px rgba(10,74,140,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(10,74,140,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+/* Section Headers */
+.section-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+.section-header h2 {
+  font-size: 36px; color: var(--dark); margin-bottom: 12px;
+  position: relative; display: inline-block;
+}
+.section-header h2::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.section-header p { font-size: 17px; color: var(--text-light); max-width: 600px; margin: 20px auto 0; }
+
+/* Page Hero */
+.page-hero {
+  min-height: 55vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0c1f3a 40%, #0a4a8c 100%);
+  position: relative; overflow: hidden; padding: 140px 24px 80px;
+}
+.page-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 800px; text-align: center; }
+.page-hero h1 {
+  font-size: 48px; font-weight: 800; color: var(--white);
+  line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px;
+}
+.page-hero h1 span { color: var(--accent); }
+.page-hero p {
+  font-size: 18px; color: rgba(255,255,255,0.7); max-width: 550px;
+  margin: 0 auto; line-height: 1.7;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  background: var(--white); padding: 16px 24px; border-bottom: 1px solid var(--border);
+}
+.breadcrumb-inner {
+  max-width: 1300px; margin: 0 auto;
+  font-size: 13px; color: var(--text-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.breadcrumb-inner a { color: var(--primary); font-weight: 600; }
+.breadcrumb-inner a:hover { text-decoration: underline; }
+.breadcrumb-inner i { font-size: 10px; color: var(--text-light); }
+
+/* Legal Content */
+.legal-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+.legal-card {
+  background: var(--white); border-radius: 16px; padding: 48px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.legal-card:last-child { margin-bottom: 0; }
+.legal-card h2 {
+  font-size: 22px; color: var(--dark); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.legal-card h2 i { color: var(--accent); font-size: 20px; }
+.legal-card h3 {
+  font-size: 17px; color: var(--dark); margin: 28px 0 12px;
+}
+.legal-card p, .legal-card li {
+  font-size: 15px; color: var(--text-light); line-height: 1.8; margin-bottom: 12px;
+}
+.legal-card ul { list-style: none; margin-bottom: 16px; }
+.legal-card ul li {
+  padding-left: 24px; position: relative; margin-bottom: 8px;
+}
+.legal-card ul li::before {
+  content: ''; position: absolute; left: 8px; top: 10px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.legal-card ol { margin-bottom: 16px; padding-left: 20px; }
+.legal-card ol li {
+  margin-bottom: 10px; padding-left: 8px;
+}
+.legal-card a { color: var(--primary); text-decoration: underline; }
+.legal-card a:hover { color: var(--accent); }
+.legal-card .highlight-box {
+  background: rgba(10,74,140,0.04); border-left: 4px solid var(--accent);
+  padding: 20px 24px; border-radius: 0 10px 10px 0; margin: 20px 0;
+}
+.legal-card .highlight-box p { margin: 0; font-size: 14px; }
+
+/* CTA Section */
+.cta-section {
+  padding: 120px 24px; text-align: center; position: relative;
+  background-image: url('images/hero3.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10, 22, 40, 0.82); z-index: 0;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+.cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+/* Footer */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,0.7);
+  padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start;
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.footer-col p a { color: rgba(255,255,255,0.6); }
+.footer-col p a:hover { color: var(--accent); }
+.footer-logo { margin-bottom: 20px; }
+.footer-logo img { height: 65px; width: auto; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 0; text-align: center; font-size: 13px;
+}
+.footer-bottom a { color: var(--accent); }
+.footer-bottom a:hover { text-decoration: underline; }
+.footer-regulator {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.footer-regulator img { height: 42px; width: auto; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-left, .nav-right { display: none; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar-inner { height: 75px; padding: 0 16px; }
+  .nav-center img { height: 56px; }
+  .page-hero h1 { font-size: 32px; }
+  .page-hero p { font-size: 16px; }
+  .legal-card { padding: 32px 24px; }
+  .cta-section h2 { font-size: 26px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .section-header h2 { font-size: 26px; }
+  .footer-logo img { height: 52px; }
+  .footer-regulator img { height: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="personal-loans.html">Personal Loans</a>
+      <a href="business-finance.html">Business Finance</a>
+    </div>
+    <a href="index.html" class="nav-center">
+      <img src="images/logo.png" alt="FinStreet Traders">
+    </a>
+    <div class="nav-right">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="loan-applications.html" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="openSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="FinStreet Traders">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-links">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="personal-loans.html"><i class="fa-solid fa-hand-holding-dollar"></i> Personal Loans</a>
+    <a href="business-finance.html"><i class="fa-solid fa-building"></i> Business Finance</a>
+    <a href="loan-applications.html"><i class="fa-solid fa-file-signature"></i> Loan Applications</a>
+    <a href="credit-solutions.html"><i class="fa-solid fa-chart-line"></i> Credit Solutions</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i> About FinStreet</a>
+    <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+  </div>
+  <div class="sidebar-action">
+    <a href="loan-applications.html" class="btn btn-gold"><i class="fa-solid fa-rocket"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>Privacy <span>Policy</span></h1>
+    <p>Your privacy matters. This policy explains how FinStreet Traders collects, uses, protects, and shares your personal information in compliance with POPIA.</p>
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html"><i class="fa-solid fa-house" style="margin-right:4px;"></i> Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>Privacy Policy</span>
+  </div>
+</div>
+
+<!-- Legal Content -->
+<section class="legal-section">
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-circle-info"></i> Introduction</h2>
+    <p><strong>FinStreetTraders (Pty) Ltd</strong> ("FinStreet", "we", "us", or "our") is committed to protecting your privacy and ensuring that your personal information is handled in a safe and responsible manner. This Privacy Policy sets out how we collect, use, store, disclose, and protect your personal information in accordance with the <strong>Protection of Personal Information Act 4 of 2013 (POPIA)</strong> and other applicable South African laws.</p>
+    <p>By accessing our website, submitting an application, or using our services, you consent to the practices described in this policy. If you do not agree with this policy, please do not use our services or provide us with your personal information.</p>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-shield-halved" style="color:var(--accent);margin-right:8px;"></i> <strong>Our Promise:</strong> We will only collect information that is necessary, relevant, and adequate for the purposes disclosed to you. We will never sell your personal information to third parties for marketing purposes.</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-book"></i> Definitions</h2>
+    <p>For the purposes of this Privacy Policy:</p>
+    <ul>
+      <li><strong>"Personal Information"</strong> means information relating to an identifiable, living, natural person, and where applicable, an identifiable existing juristic person, as defined in POPIA.</li>
+      <li><strong>"Processing"</strong> means any operation or activity concerning personal information, including collection, recording, organisation, storage, updating, retrieval, consultation, use, dissemination, merging, linking, restriction, degradation, and destruction.</li>
+      <li><strong>"Responsible Party"</strong> means FinStreetTraders (Pty) Ltd, the entity that determines the purpose and means of processing personal information.</li>
+      <li><strong>"Data Subject"</strong> means the person to whom the personal information relates — that is, you.</li>
+      <li><strong>"Operator"</strong> means any person or entity who processes personal information on behalf of FinStreet under contract.</li>
+      <li><strong>"Information Officer"</strong> means the person appointed by FinStreet to oversee POPIA compliance.</li>
+    </ul>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-database"></i> Information We Collect</h2>
+    <p>We collect and process personal information that is necessary for the lawful purposes outlined in this policy. The types of information we may collect include:</p>
+    <h3>Personal & Contact Information</h3>
+    <ul>
+      <li>Full name, date of birth, identity number, or passport number</li>
+      <li>Residential and postal addresses</li>
+      <li>Telephone numbers and email addresses</li>
+      <li>Marital status and number of dependents</li>
+    </ul>
+    <h3>Financial & Employment Information</h3>
+    <ul>
+      <li>Employment status, employer details, and job title</li>
+      <li>Gross monthly income and source of income</li>
+      <li>Bank account details and banking history</li>
+      <li>Existing credit obligations and debt profile</li>
+    </ul>
+    <h3>Credit & Risk Information</h3>
+    <ul>
+      <li>Credit bureau reports and credit scores</li>
+      <li>Payment history and default records</li>
+      <li>Fraud indicators and identity verification results</li>
+      <li>Information obtained from public records where legally permitted</li>
+    </ul>
+    <h3>Technical & Usage Information</h3>
+    <ul>
+      <li>IP address, browser type, and device information</li>
+      <li>Pages visited, time spent on site, and referral sources</li>
+      <li>Cookies and similar tracking technologies (see Cookies section below)</li>
+    </ul>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-bullseye"></i> How We Use Your Information</h2>
+    <p>We process your personal information for the following lawful purposes:</p>
+    <ol>
+      <li><strong>Credit Assessment:</strong> To evaluate your loan or finance application, conduct affordability assessments, and determine creditworthiness in terms of the National Credit Act.</li>
+      <li><strong>Agreement Administration:</strong> To manage your credit account, process payments, maintain records, and communicate with you regarding your facility.</li>
+      <li><strong>Legal Compliance:</strong> To comply with our obligations under the National Credit Act, POPIA, Financial Intelligence Centre Act (FICA), and other applicable legislation.</li>
+      <li><strong>Fraud Prevention:</strong> To detect, prevent, and investigate fraud, money laundering, and other criminal activities.</li>
+      <li><strong>Customer Support:</strong> To respond to your enquiries, complaints, and requests.</li>
+      <li><strong>Service Improvement:</strong> To analyse website usage, improve our products and services, and conduct internal research.</li>
+      <li><strong>Marketing (with consent):</strong> To send you information about products, services, or promotions that may interest you, where you have expressly opted in.</li>
+    </ol>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-triangle-exclamation" style="color:var(--accent);margin-right:8px;"></i> <strong>Important:</strong> We will not use your personal information for any purpose other than those stated above without your consent, unless required or permitted by law.</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-share-nodes"></i> When We Share Your Information</h2>
+    <p>We may disclose your personal information to the following categories of recipients, but only where necessary and lawful:</p>
+    <ul>
+      <li><strong>Credit Bureaus:</strong> We submit and obtain credit information from registered credit bureaus in terms of the National Credit Act. This includes recording your payment behaviour and querying your credit profile.</li>
+      <li><strong>Regulatory Authorities:</strong> The National Credit Regulator (NCR), South African Reserve Bank, Financial Intelligence Centre (FIC), and other government bodies as required by law.</li>
+      <li><strong>Service Providers:</strong> Trusted third-party operators who perform services on our behalf, such as IT support, payment processing, debt collection, and legal services. These operators are contractually bound to protect your information.</li>
+      <li><strong>Insurers:</strong> Credit life insurance providers, only where you have elected to take out such cover.</li>
+      <li><strong>Legal Representatives:</strong> Attorneys, advocates, or courts where necessary to enforce our rights or defend legal proceedings.</li>
+    </ul>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-cookie-bite"></i> Cookies & Tracking Technologies</h2>
+    <p>Our website uses cookies and similar technologies to enhance your browsing experience, analyse traffic, and understand user behaviour.</p>
+    <h3>Types of Cookies We Use</h3>
+    <ul>
+      <li><strong>Essential Cookies:</strong> Required for the website to function properly (e.g., session management, security).</li>
+      <li><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website so we can improve functionality and content.</li>
+      <li><strong>Preference Cookies:</strong> Remember your settings and preferences for future visits.</li>
+    </ul>
+    <p>You can control or disable cookies through your browser settings. However, please note that disabling certain cookies may affect the functionality of our website.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-lock"></i> Data Security</h2>
+    <p>We take the security of your personal information seriously and implement appropriate technical and organisational measures to protect it against unauthorised access, loss, destruction, or damage. These measures include:</p>
+    <ul>
+      <li>Encryption of sensitive data in transit and at rest using industry-standard protocols (SSL/TLS)</li>
+      <li>Firewalls, intrusion detection systems, and regular security assessments</li>
+      <li>Access controls and authentication mechanisms limiting data access to authorised personnel only</li>
+      <li>Regular staff training on data protection and POPIA compliance</li>
+      <li>Secure disposal of personal information when it is no longer required</li>
+    </ul>
+    <p>Despite our best efforts, no method of transmission over the internet or electronic storage is completely secure. We cannot guarantee absolute security but commit to notifying you and the Information Regulator promptly in the event of a data breach that poses a risk to your rights and freedoms.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-clock"></i> Retention of Information</h2>
+    <p>We retain your personal information only for as long as necessary to fulfil the purposes for which it was collected, or as required by law. Specifically:</p>
+    <ul>
+      <li>Credit agreement records are retained for the duration of the agreement plus any applicable limitation period for legal claims.</li>
+      <li>Financial records are retained in accordance with the Companies Act and tax legislation (generally 5 to 7 years).</li>
+      <li>Credit bureau information is updated regularly, and historical data is retained as permitted by the National Credit Act and credit bureau regulations.</li>
+      <li>Marketing preferences and consent records are retained until you withdraw consent or we cease marketing activities.</li>
+    </ul>
+    <p>Once the retention period expires, your personal information will be securely destroyed or de-identified in a manner that prevents reconstruction.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-user-shield"></i> Your Rights Under POPIA</h2>
+    <p>As a data subject, you have the following rights regarding your personal information:</p>
+    <ol>
+      <li><strong>Right to Access:</strong> You may request confirmation of whether we hold your personal information and request a copy of that information, subject to reasonable terms and conditions.</li>
+      <li><strong>Right to Correction:</strong> You may request that we correct or update any inaccurate, misleading, or incomplete personal information.</li>
+      <li><strong>Right to Deletion:</strong> You may request the deletion or destruction of your personal information where it is no longer necessary for the purpose for which it was collected, or where you have withdrawn consent and there is no other legal basis for processing.</li>
+      <li><strong>Right to Object:</strong> You may object to the processing of your personal information for direct marketing purposes or on reasonable grounds relating to your particular situation.</li>
+      <li><strong>Right to Withdraw Consent:</strong> Where processing is based on your consent, you may withdraw that consent at any time. Withdrawal does not affect the lawfulness of processing prior to withdrawal.</li>
+      <li><strong>Right to Lodge a Complaint:</strong> You have the right to complain to the Information Regulator if you believe we have violated your privacy rights.</li>
+    </ol>
+    <div class="highlight-box">
+      <p><i class="fa-solid fa-circle-info" style="color:var(--accent);margin-right:8px;"></i> <strong>Note:</strong> Some rights may be limited by law, particularly where the processing is necessary for compliance with a legal obligation or the performance of a contract.</p>
+    </div>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-pen-to-square"></i> Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or operational needs. Material changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically.</p>
+    <p>Where required by law or where the changes are material, we will notify you via email or a prominent notice on our website before the changes take effect.</p>
+  </div>
+
+  <div class="legal-card">
+    <h2><i class="fa-solid fa-address-card"></i> Contact Us</h2>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our handling of your personal information, please contact our Information Officer:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:info@finst.co.za">info@finst.co.za</a></li>
+      <li><strong>Physical Address:</strong> Glenwood Office Park, Block 1, 266 Sprite Avenue, Faerie Glen, Pretoria, 0081</li>
+      <li><strong>Telephone:</strong> +27 12 345 6789</li>
+    </ul>
+    <h3>Information Regulator of South Africa</h3>
+    <p>If you are not satisfied with our response, you may contact the Information Regulator:</p>
+    <ul>
+      <li><strong>Website:</strong> <a href="https://www.inforegulator.org.za" target="_blank">www.inforegulator.org.za</a></li>
+      <li><strong>Email:</strong> inforeg@justice.gov.za</li>
+      <li><strong>Telephone:</strong> 010 023 5207</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Your Data, Your Rights</h2>
+    <p>We are committed to transparency and accountability. If you have any privacy concerns, our Information Officer is ready to assist you.</p>
+    <a href="contact.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);"><i class="fa-solid fa-phone"></i> Contact Support</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="FinStreet Traders">
+        </div>
+        <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i> Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+        <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-top: 4px;"></i> <a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-loans.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Personal Loans</a></li>
+          <li><a href="business-finance.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Business Finance</a></li>
+          <li><a href="loan-applications.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Loan Applications</a></li>
+          <li><a href="credit-solutions.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Credit Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> About FinStreet</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Contact Us</a></li>
+          <li><a href="terms.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Terms & Conditions</a></li>
+          <li><a href="privacy.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="popia.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> POPIA Compliance</a></li>
+          <li><a href="responsible-lending.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Responsible Lending</a></li>
+          <li><a href="ncr.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> NCR Registration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2021 FinStreetTraders (Pty) Ltd. Company Registration No: 2021/641582/07. A Registered Credit Provider NCRCP14867.</p>
+      <p style="margin-top:8px;">All rights reserved. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="popia.html">POPIA</a></p>
+      <div class="footer-regulator">
+        <span>Regulated by:</span>
+        <img src="images/ncr.webp" alt="National Credit Regulator">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sidebar Menu */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.sidebar-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

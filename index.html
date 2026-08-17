@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinStreet Traders | Credit Solutions. Better Futures.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --primary: #0a4a8c;
+  --primary-light: #1a6bc4;
+  --accent: #0d8ae8;
+  --dark: #0a1628;
+  --dark-blue: #0c1f3a;
+  --text: #333;
+  --text-light: #666;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --border: #e2e8f0;
+  --shadow: 0 4px 20px rgba(10,74,140,0.08);
+  --shadow-lg: 0 10px 40px rgba(10,74,140,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Navigation - White Background for Transparent Logo */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.navbar-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px; height: 90px;
+}
+.nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav-left a, .nav-right a {
+  font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 600; color: var(--dark);
+  padding: 8px 14px; border-radius: 6px;
+  transition: all 0.25s ease; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.nav-left a:hover, .nav-right a:hover { color: var(--primary); background: rgba(10,74,140,0.06); }
+.nav-center { display: flex; align-items: center; justify-content: center; }
+.nav-center img { height: 72px; width: auto; }
+.mobile-toggle {
+  display: none; background: none; border: none;
+  color: var(--dark); font-size: 24px; cursor: pointer;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,22,40,0.6); z-index: 998;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.open { display: block; opacity: 1; }
+
+/* Sidebar Menu */
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
+  max-width: 85vw; background: var(--white); z-index: 999;
+  transform: translateX(100%); transition: transform 0.35s ease;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header img { height: 50px; width: auto; }
+.sidebar-close {
+  background: none; border: none; font-size: 22px; color: var(--dark);
+  cursor: pointer; width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: var(--bg); }
+.sidebar-links {
+  flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  overflow-y: auto;
+}
+.sidebar-links a {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--dark); padding: 14px 16px; border-radius: 8px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-links a i { width: 20px; text-align: center; color: var(--primary); }
+.sidebar-links a:hover { background: rgba(10,74,140,0.06); color: var(--primary); }
+.sidebar-action {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.sidebar-action .btn { width: 100%; justify-content: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px; cursor: pointer; border: none;
+  transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white); box-shadow: 0 4px 15px rgba(10,74,140,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(10,74,140,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+/* Section Headers */
+.section-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+.section-header h2 {
+  font-size: 36px; color: var(--dark); margin-bottom: 12px;
+  position: relative; display: inline-block;
+}
+.section-header h2::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.section-header p { font-size: 17px; color: var(--text-light); max-width: 600px; margin: 20px auto 0; }
+
+/* HERO SLIDER */
+.hero {
+  min-height: 100vh; position: relative; overflow: hidden;
+  padding: 120px 24px 80px;
+}
+.hero-slider {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1s ease-in-out;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-slide.active { opacity: 1; z-index: 2; }
+.hero-slide-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+}
+.hero-slide-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,22,40,0.88) 0%, rgba(10,74,140,0.78) 100%);
+}
+.hero-content { position: relative; z-index: 3; max-width: 900px; text-align: center; }
+.hero-badge-row {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  margin-bottom: 24px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.15); color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3); padding: 8px 20px; border-radius: 50px;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.ncr-hero-logo {
+  height: 55px; background: var(--white); padding: 6px 14px;
+  border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.hero h1 {
+  font-size: 56px; font-weight: 800; color: var(--white);
+  line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  font-size: 19px; color: rgba(255,255,255,0.8); max-width: 600px;
+  margin: 0 auto 36px; line-height: 1.7;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Stats Bar */
+.stats-bar {
+  background: var(--white); padding: 40px 24px; margin-top: -40px;
+  position: relative; z-index: 3; max-width: 1100px; margin-left: auto; margin-right: auto;
+  border-radius: 16px; box-shadow: var(--shadow-lg);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center;
+}
+.stat-item h3 {
+  font-size: 36px; font-weight: 800; color: var(--primary);
+  margin-bottom: 4px; line-height: 1.2;
+}
+.stat-item p { font-size: 14px; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Services Section with Single Watermark Image */
+.services-section {
+  padding: 100px 24px; position: relative;
+  background-image: url('images/hero2.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.services-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(248, 250, 252, 0.94); z-index: 0;
+}
+.services-inner { max-width: 1300px; margin: 0 auto; position: relative; z-index: 1; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.service-card {
+  background: var(--white); border-radius: 16px; padding: 36px 28px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: all 0.35s ease; text-align: center;
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.service-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; font-size: 26px; color: var(--white);
+}
+.service-card h3 {
+  font-size: 18px; color: var(--dark); margin-bottom: 12px;
+}
+.service-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+.service-card a {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.service-card a:hover { color: var(--accent); }
+
+/* Why Choose Us - Flip Cards */
+.why-section {
+  background: linear-gradient(135deg, #0c1f3a 0%, #0a4a8c 100%);
+  padding: 100px 24px; position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.why-section .section-header h2 { color: var(--white); }
+.why-section .section-header p { color: rgba(255,255,255,0.7); }
+.why-section .section-header h2::after { background: var(--gold); }
+.why-inner { max-width: 1300px; margin: 0 auto; position: relative; z-index: 2; }
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.flip-card {
+  background: transparent; perspective: 1000px; height: 340px; cursor: pointer;
+}
+.flip-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden; border-radius: 16px; overflow: hidden;
+}
+.flip-card-front {
+  background: var(--dark);
+}
+.flip-card-front img {
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.flip-card:hover .flip-card-front img { opacity: 0.6; }
+.flip-card-title {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 24px; background: linear-gradient(transparent, rgba(10,22,40,0.95));
+}
+.flip-card-title h3 {
+  font-size: 20px; color: var(--white); margin-bottom: 6px;
+}
+.flip-card-title .flip-hint {
+  font-size: 12px; color: var(--gold); text-transform: uppercase;
+  letter-spacing: 1px; font-weight: 600; font-family: 'Montserrat', sans-serif;
+  display: flex; align-items: center; gap: 6px;
+}
+.flip-card-back {
+  background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary) 100%);
+  transform: rotateY(180deg);
+  padding: 32px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.flip-card-back .icon-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(201,168,76,0.2); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 22px; color: var(--gold); margin-bottom: 16px;
+}
+.flip-card-back h3 {
+  font-size: 18px; color: var(--white); margin-bottom: 12px;
+}
+.flip-card-back p {
+  font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7;
+}
+
+/* CTA Section with Background Image */
+.cta-section {
+  padding: 120px 24px; text-align: center; position: relative;
+  background-image: url('images/hero3.jpg');
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(10, 22, 40, 0.82); z-index: 0;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-section h2 { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+.cta-section p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+
+/* Footer */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,0.7);
+  padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start;
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+.footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.footer-col p a { color: rgba(255,255,255,0.6); }
+.footer-col p a:hover { color: var(--accent); }
+.footer-logo {
+  margin-bottom: 20px;
+}
+.footer-logo img {
+  height: 65px; width: auto;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 0; text-align: center; font-size: 13px;
+}
+.footer-bottom a { color: var(--accent); }
+.footer-bottom a:hover { text-decoration: underline; }
+.footer-regulator {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.footer-regulator img {
+  height: 42px; width: auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-left, .nav-right { display: none; }
+  .mobile-toggle { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-center {
+    justify-content: flex-start;
+    margin-right: auto;
+  }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .navbar-inner { height: 70px; padding: 0 16px; }
+  .nav-center img { height: 52px; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+
+  /* Services: 2 columns on mobile */
+  .services-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px; 
+  }
+  .service-card { 
+    padding: 20px 14px; 
+  }
+  .service-icon {
+    width: 48px; 
+    height: 48px; 
+    font-size: 20px; 
+    border-radius: 12px; 
+    margin-bottom: 12px;
+  }
+  .service-card h3 { font-size: 14px; margin-bottom: 6px; }
+  .service-card p { font-size: 12px; line-height: 1.6; }
+  .service-card a { font-size: 11px; margin-top: 10px; }
+
+  .why-grid { grid-template-columns: 1fr; }
+  .flip-card { height: 280px; }
+  .cta-section h2 { font-size: 26px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .section-header h2 { font-size: 26px; }
+  .ncr-hero-logo { height: 42px; }
+
+  /* Optimized Stats for Mobile — compact & even */
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0; 
+    padding: 0; 
+    margin-top: -20px;
+    max-width: calc(100% - 24px);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stat-item {
+    padding: 18px 8px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .stat-item:nth-child(2n) { border-right: none; }
+  .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+  .stat-item h3 { 
+    font-size: 20px; 
+    margin-bottom: 2px; 
+    line-height: 1.2; 
+  }
+  .stat-item p { 
+    font-size: 10px; 
+    letter-spacing: 0.4px; 
+    line-height: 1.3;
+  }
+
+  .footer-logo img { height: 52px; }
+  .footer-regulator img { height: 36px; }
+}
+</style>
+
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <a href="personal-loans.html">Personal Loans</a>
+      <a href="business-finance.html">Business Finance</a>
+    </div>
+    <a href="index.html" class="nav-center">
+      <img src="images/logo.png" alt="FinStreet Traders">
+    </a>
+    <div class="nav-right">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="loan-applications.html" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="openSidebar()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="FinStreet Traders">
+    <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="sidebar-links">
+    <a href="personal-loans.html"><i class="fa-solid fa-hand-holding-dollar"></i> Personal Loans</a>
+    <a href="business-finance.html"><i class="fa-solid fa-building"></i> Business Finance</a>
+    <a href="loan-applications.html"><i class="fa-solid fa-file-signature"></i> Loan Applications</a>
+    <a href="credit-solutions.html"><i class="fa-solid fa-chart-line"></i> Credit Solutions</a>
+    <a href="about.html"><i class="fa-solid fa-circle-info"></i> About FinStreet</a>
+    <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a>
+  </div>
+  <div class="sidebar-action">
+    <a href="loan-applications.html" class="btn btn-gold"><i class="fa-solid fa-rocket"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section class="hero">
+  <div class="hero-slider">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <div class="hero-slide-bg" style="background-image: url('images/hero1.jpg');"></div>
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> NCR Registered Credit Provider</div>
+        </div>
+        <h1>Credit Solutions.<br><span>Better Futures.</span></h1>
+        <p>FinStreet Traders provides tailored personal and business finance solutions across South Africa. Fast approvals, competitive rates, and a team that puts your financial wellbeing first.</p>
+        <div class="hero-buttons">
+          <a href="loan-applications.html" class="btn btn-primary"><i class="fa-solid fa-file-signature"></i> Apply for a Loan</a>
+          <a href="about.html" class="btn btn-outline"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image: url('images/hero2.jpg');"></div>
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> NCR Registered Credit Provider</div>
+        </div>
+        <h1>Personal Loans<br><span>Made Simple.</span></h1>
+        <p>Whether it's for home improvements, education, or unexpected expenses, our personal loans offer flexible terms and competitive rates tailored to your budget.</p>
+        <div class="hero-buttons">
+          <a href="personal-loans.html" class="btn btn-primary"><i class="fa-solid fa-hand-holding-dollar"></i> Explore Personal Loans</a>
+          <a href="loan-applications.html" class="btn btn-outline"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image: url('images/hero3.jpg');"></div>
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> NCR Registered Credit Provider</div>
+        </div>
+        <h1>Fuel Your Business<br><span>Growth.</span></h1>
+        <p>From working capital to equipment financing, we provide the funding your business needs to expand, hire, and thrive in today's competitive market.</p>
+        <div class="hero-buttons">
+          <a href="business-finance.html" class="btn btn-primary"><i class="fa-solid fa-building"></i> Business Finance</a>
+          <a href="contact.html" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Speak to an Advisor</a>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 4 -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg" style="background-image: url('images/hero4.jpg');"></div>
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> NCR Registered Credit Provider</div>
+        </div>
+        <h1>Approval in<br><span>48 Hours.</span></h1>
+        <p>Our streamlined digital application process means less paperwork and faster decisions. Get pre-qualified quickly and take control of your financial future.</p>
+        <div class="hero-buttons">
+          <a href="loan-applications.html" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Start Your Application</a>
+          <a href="about.html" class="btn btn-outline"><i class="fa-solid fa-circle-info"></i> How It Works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar" id="stats-bar">
+  <div class="stat-item">
+    <h3 data-target="500" data-prefix="R" data-suffix="M+">0</h3>
+    <p>Loans Facilitated</p>
+  </div>
+  <div class="stat-item">
+    <h3 data-target="10000" data-prefix="" data-suffix="+">0</h3>
+    <p>Happy Clients</p>
+  </div>
+  <div class="stat-item">
+    <h3 data-target="48" data-prefix="" data-suffix="hrs">0</h3>
+    <p>Average Approval</p>
+  </div>
+  <div class="stat-item">
+    <h3 style="font-size: 28px; letter-spacing: 1px;">NCRCP14867</h3>
+    <p>Registered Provider</p>
+  </div>
+</div>
+
+<!-- Services with Watermark -->
+<section class="services-section">
+  <div class="services-inner">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Comprehensive credit and finance solutions designed to help individuals and businesses thrive.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <h3>Personal Loans</h3>
+        <p>Flexible personal loan options with competitive interest rates and repayment terms tailored to your budget.</p>
+        <a href="personal-loans.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+        <h3>Business Finance</h3>
+        <p>Working capital, equipment financing, and growth funding to help your business reach its full potential.</p>
+        <a href="business-finance.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-file-signature"></i></div>
+        <h3>Loan Applications</h3>
+        <p>Simple and streamlined application process. Apply online and get a decision in as little as 48 hours.</p>
+        <a href="loan-applications.html">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Credit Solutions</h3>
+        <p>Debt consolidation, credit rehabilitation, and expert advice to improve your financial standing.</p>
+        <a href="credit-solutions.html">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us - Flip Cards -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="section-header">
+      <h2>Why Choose FinStreet?</h2>
+      <p>We combine industry expertise with a genuine commitment to helping our clients succeed financially.</p>
+    </div>
+    <div class="why-grid">
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/ncr.jpg" alt="NCR Registered">
+            <div class="flip-card-title">
+              <h3>NCR Registered</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>NCR Registered</h3>
+            <p>We are a fully registered credit provider (NCRCP14867), operating in full compliance with South African credit regulations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/hero2.jpg" alt="Fast Turnaround">
+            <div class="flip-card-title">
+              <h3>Fast Turnaround</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Fast Turnaround</h3>
+            <p>Our streamlined processes mean you can get approval in as little as 48 hours, so you never miss an opportunity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/hero3.jpg" alt="Personalised Service">
+            <div class="flip-card-title">
+              <h3>Personalised Service</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-user-group"></i></div>
+            <h3>Personalised Service</h3>
+            <p>Every client receives dedicated support. We take time to understand your needs and recommend the best solution.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/hero4.jpg" alt="Transparent Terms">
+            <div class="flip-card-title">
+              <h3>Transparent Terms</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-file-contract"></i></div>
+            <h3>Transparent Terms</h3>
+            <p>No hidden fees, no surprises. We believe in complete transparency so you can make informed financial decisions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/nationwide.jpg" alt="Nationwide Coverage">
+            <div class="flip-card-title">
+              <h3>Nationwide Coverage</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>Nationwide Coverage</h3>
+            <p>Based in Pretoria, we serve clients across South Africa with digital-first solutions and in-person support.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="toggleFlip(this)">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/expert.jpg" alt="Expert Guidance">
+            <div class="flip-card-title">
+              <h3>Expert Guidance</h3>
+              <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to learn more</span>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="icon-circle"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Expert Guidance</h3>
+            <p>Our experienced team provides professional financial advice to help you choose the right product for your goals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA with Background Image -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to Take the Next Step?</h2>
+    <p>Whether you need a personal loan, business finance, or credit advice, our team is here to help you move forward with confidence.</p>
+    <a href="loan-applications.html" class="btn btn-primary" style="font-size:16px;padding:16px 40px;"><i class="fa-solid fa-rocket"></i> Start Your Application</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="FinStreet Traders">
+        </div>
+        <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i> Glenwood Office Park, Block 1<br>266 Sprite Avenue<br>Faerie Glen, Pretoria, 0081</p>
+        <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-top: 4px;"></i> <a href="mailto:info@finst.co.za">info@finst.co.za</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-loans.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Personal Loans</a></li>
+          <li><a href="business-finance.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Business Finance</a></li>
+          <li><a href="loan-applications.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Loan Applications</a></li>
+          <li><a href="credit-solutions.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Credit Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> About FinStreet</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Contact Us</a></li>
+          <li><a href="terms.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Terms & Conditions</a></li>
+          <li><a href="privacy.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="popia.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> POPIA Compliance</a></li>
+          <li><a href="responsible-lending.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> Responsible Lending</a></li>
+          <li><a href="ncr.html"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i> NCR Registration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2021 FinStreetTraders (Pty) Ltd. Company Registration No: 2021/641582/07. A Registered Credit Provider NCRCP14867.</p>
+      <p style="margin-top:8px;">All rights reserved. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="popia.html">POPIA</a></p>
+      <div class="footer-regulator">
+        <span>Regulated by:</span>
+        <img src="images/ncr.webp" alt="National Credit Regulator">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sidebar Menu */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.sidebar-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('.sidebar-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* Hero Slider */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+let slideInterval;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === index);
+  });
+  currentSlide = index;
+}
+
+function nextSlide() {
+  showSlide((currentSlide + 1) % slides.length);
+}
+
+function startInterval() {
+  slideInterval = setInterval(nextSlide, 6000);
+}
+
+startInterval();
+
+const hero = document.querySelector('.hero');
+hero.addEventListener('mouseenter', () => clearInterval(slideInterval));
+hero.addEventListener('mouseleave', startInterval);
+
+/* Stats Counter Animation */
+const statsBar = document.getElementById('stats-bar');
+let statsAnimated = false;
+
+function animateStats() {
+  const statNumbers = statsBar.querySelectorAll('h3[data-target]');
+  statNumbers.forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 2000;
+    const startTime = performance.now();
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(easeOut * target);
+
+      if (target >= 1000) {
+        el.textContent = prefix + current.toLocaleString() + suffix;
+      } else {
+        el.textContent = prefix + current + suffix;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        if (target >= 1000) {
+          el.textContent = prefix + target.toLocaleString() + suffix;
+        } else {
+          el.textContent = prefix + target + suffix;
+        }
+      }
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      animateStats();
+    }
+  });
+}, { threshold: 0.4 });
+
+statsObserver.observe(statsBar);
+
+/* Flip Cards - Mobile Tap */
+function toggleFlip(card) {
+  if (window.innerWidth <= 768) {
+    card.classList.toggle('flipped');
+  }
+}
+</script>
+
+</body>
+</html>
